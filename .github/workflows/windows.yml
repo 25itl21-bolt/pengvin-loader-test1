@@ -14,7 +14,7 @@ jobs:
     runs-on: windows-latest
     steps:
       - name: Check out source
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Install Rust
         uses: dtolnay/rust-toolchain@master
@@ -22,4 +22,7 @@ jobs:
           toolchain: 1.100.1
 
       - name: Check all targets
-        run: cargo check --workspace --all-targets --keep-going
+        shell: bash
+        run: |
+          set -o pipefail
+          cargo check --workspace --all-targets --keep-going --message-format=json 2>&1 | python .github/scripts/cargo_annotations.py
